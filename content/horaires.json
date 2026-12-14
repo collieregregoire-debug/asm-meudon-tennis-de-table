@@ -1,0 +1,21 @@
+{
+  "creneaux": [
+    { "jour": "lundi", "debut": "17h30", "fin": "19h00", "libelle": "Tous niveaux", "profil": "general", "precision": "" },
+    { "jour": "lundi", "debut": "19h00", "fin": "21h00", "libelle": "Compétiteurs", "profil": "competiteurs", "precision": "" },
+    { "jour": "mardi", "debut": "17h30", "fin": "19h00", "libelle": "Tous niveaux", "profil": "general", "precision": "" },
+    { "jour": "mardi", "debut": "19h00", "fin": "20h30", "libelle": "Compétiteurs", "profil": "competiteurs", "precision": "" },
+    { "jour": "mardi", "debut": "20h30", "fin": "22h30", "libelle": "Adultes loisir", "profil": "loisir", "precision": "" },
+    { "jour": "mercredi", "debut": "14h00", "fin": "15h30", "libelle": "Débutants de moins de 10 ans", "profil": "debutants", "precision": "" },
+    { "jour": "mercredi", "debut": "15h30", "fin": "17h00", "libelle": "Tous niveaux", "profil": "general", "precision": "" },
+    { "jour": "mercredi", "debut": "17h00", "fin": "18h30", "libelle": "Tous niveaux", "profil": "general", "precision": "" },
+    { "jour": "mercredi", "debut": "18h30", "fin": "20h30", "libelle": "Compétiteurs", "profil": "competiteurs", "precision": "" },
+    { "jour": "jeudi", "debut": "17h30", "fin": "19h00", "libelle": "Tous niveaux", "profil": "general", "precision": "" },
+    { "jour": "vendredi", "debut": "17h30", "fin": "19h00", "libelle": "Tous niveaux", "profil": "general", "precision": "" },
+    { "jour": "dimanche", "debut": "10h00", "fin": "12h00", "libelle": "Jeu libre", "profil": "libre", "precision": "selon l'ouverture de la salle, hors vacances scolaires" }
+  ],
+  "jour_sans_creneau": "Pas d'entraînement",
+  "notes": [
+    { "titre": "Dimanche matin, jeu libre.", "texte": "Le gymnase est ouvert le dimanche depuis le 8 novembre 2026, sauf pendant les vacances scolaires ou si le gymnase n'est pas disponible. Chaque adhérent peut venir avec un invité. Les mineurs restent sous la responsabilité de leurs parents." },
+    { "titre": "En dehors de vos créneaux,", "texte": "vous pouvez venir sur d'autres créneaux, dans la limite des places disponibles et du nombre de créneaux cotisés." }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "colonnes": [
+    {
+      "titre": "Critérium fédéral",
+      "groupes": [
+        {
+          "sous_titre": "",
+          "dates": [
+            {
+              "libelle": "Tour 1",
+              "date": "10-11 oct. 2026",
+              "fin": "2026-10-11"
+            },
+            {
+              "libelle": "Tour 2",
+              "date": "14-15 nov. 2026",
+              "fin": "2026-11-15"
+            },
+            {
+              "libelle": "Tour 3",
+              "date": "30-31 janv. 2027",
+              "fin": "2027-01-31"
+            },
+            {
+              "libelle": "Tour 4",
+              "date": "6-7 mars 2027",
+              "fin": "2027-03-07"
+            }
+          ]
+        }
+      ],
+      "note": "Listes du tour 1 : [régionales (Ligue IDF)](https://www.fftt-idf.com/criterium-federal/). Listes départementales à venir."
+    },
+    {
+      "titre": "Équipes seniors, phase 1",
+      "groupes": [
+        {
+          "sous_titre": "",
+          "dates": [
+            {
+              "libelle": "Journée 1",
+              "date": "18-19 sept. 2026",
+              "fin": "2026-09-19"
+            },
+            {
+              "libelle": "Journée 2",
+              "date": "2-3 oct. 2026",
+              "fin": "2026-10-03"
+            },
+            {
+              "libelle": "Journée 3",
+              "date": "16-17 oct. 2026",
+              "fin": "2026-10-17"
+            },
+            {
+              "libelle": "Journée 4",
+              "date": "6-7 nov. 2026",
+              "fin": "2026-11-07"
+            },
+            {
+              "libelle": "Journée 5",
+              "date": "20-21 nov. 2026",
+              "fin": "2026-11-21"
+            },
+            {
+              "libelle": "Journée 6",
+              "date": "4-5 déc. 2026",
+              "fin": "2026-12-05"
+            },
+            {
+              "libelle": "Journée 7",
+              "date": "11-12 déc. 2026",
+              "fin": "2026-12-12"
+            }
+          ]
+        }
+      ],
+      "note": ""
+    },
+    {
+      "titre": "Équipes seniors, phase 2",
+      "groupes": [
+        {
+          "sous_titre": "",
+          "dates": [
+            {
+              "libelle": "Journée 1",
+              "date": "15-16 janv. 2027",
+              "fin": "2027-01-16"
+            },
+            {
+              "libelle": "Journée 2",
+              "date": "22-23 janv. 2027",
+              "fin": "2027-01-23"
+            },
+            {
+              "libelle": "Journée 3",
+              "date": "26-27 févr. 2027",
+              "fin": "2027-02-27"
+            },
+            {
+              "libelle": "Journée 4",
+              "date": "12-13 mars 2027",
+              "fin": "2027-03-13"
+            },
+            {
+              "libelle": "Journée 5",
+              "date": "23-24 avril 2027",
+              "fin": "2027-04-24"
+            },
+            {
+              "libelle": "Journée 6",
+              "date": "21-22 mai 2027",
+              "fin": "2027-05-22"
+            },
+            {
+              "libelle": "Journée 7",
+              "date": "28-29 mai 2027",
+              "fin": "2027-05-29"
+            }
+          ]
+        }
+      ],
+      "note": ""
+    },
+    {
+      "titre": "Tournois jeunes",
+      "groupes": [
+        {
+          "sous_titre": "Découverte jeunes",
+          "dates": [
+            {
+              "libelle": "Dimanche",
+              "date": "6 déc. 2026",
+              "fin": "2026-12-06"
+            },
+            {
+              "libelle": "Dimanche",
+              "date": "30 mai 2027, date à confirmer",
+              "fin": "2027-05-30"
+            }
+          ]
+        },
+        {
+          "sous_titre": "Départementaux poussins (nés en 2018 et après)",
+          "dates": [
+            {
+              "libelle": "Samedi",
+              "date": "28 nov. 2026",
+              "fin": "2026-11-28"
+            },
+            {
+              "libelle": "Samedi",
+              "date": "27 mars 2027",
+              "fin": "2027-03-27"
+            },
+            {
+              "libelle": "Dimanche",
+              "date": "2 mai 2027",
+              "fin": "2027-05-02"
+            }
+          ]
+        }
+      ],
+      "note": ""
+    }
+  ]
+}

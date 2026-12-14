@@ -1,0 +1,35 @@
+{
+  "cotisations": [
+    {
+      "formule": "1 séance par semaine",
+      "prix": "230 €",
+      "precision": "par an",
+      "en_avant": false
+    },
+    {
+      "formule": "2 séances par semaine",
+      "prix": "250 €",
+      "precision": "par an",
+      "en_avant": false
+    },
+    {
+      "formule": "3 séances et plus",
+      "prix": "290 €",
+      "precision": "par an",
+      "en_avant": true
+    }
+  ],
+  "bon_a_savoir": [
+    "Réduction famille sur la cotisation : 35 € pour le 2e membre, 75 € à partir du 3e.",
+    "Pour les compétitions, le maillot du club est obligatoire (28 €).",
+    "Aides acceptées : Pass+, CAF, Coupons Sport, LABAZ et Pass Sport.",
+    "Pour une aide qui ne peut pas être fournie à l'inscription, le club demande un chèque de caution, encaissé seulement si l'aide n'est pas fournie.",
+    "Règlement à l'ordre de l'ASM Tennis de table : espèces, chèque en 1, 2 ou 3 fois, ou virement."
+  ],
+  "etapes": [
+    "Téléchargez le bulletin d'inscription 2026-2027 et remplissez-le en majuscules.",
+    "Choisissez vos créneaux dans le planning du bulletin.",
+    "Indiquez si vous avez un certificat médical et si vous souhaitez un reçu.",
+    "Rapportez-le au gymnase Michel Vignaud pendant les horaires d'entraînement, avec votre règlement."
+  ]
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- include:tete -->
+</head>
+<body>
+<!-- include:entete -->
+<main id="contenu">
+<section class="page-head"><div class="wrap center"><h1 class="display h-page">Mentions légales</h1></div></section>
+<section style="padding-bottom:var(--section)"><div class="wrap prose">
+<!-- cms:avertissement-mentions -->
+<h2>Éditeur du site</h2>
+<p>ASM Tennis de table, section de l’Association sportive meudonnaise, association loi 1901.<br>Siège : {{x.siege|raw}}<br>Numéro RNA : {{x.rna|raw}}<br>Contact : <a href="mailto:{{s.email}}">{{s.email}}</a>, <a href="tel:{{s.telephone|tel}}">{{s.telephone|nb}}</a></p>
+<h2>Directeur de la publication</h2>
+<p>{{x.directeur|raw}}</p>
+<h2>Hébergement</h2>
+<p>{{x.hebergeur|raw}}</p>
+<h2>Données personnelles</h2>
+<p>Ce site ne contient pas de formulaire et ne dépose pas de cookie de mesure d’audience. Les polices de caractères sont hébergées sur le site lui-même. Les informations transmises par téléphone, par e-mail ou sur le bulletin d’inscription servent uniquement à la gestion des adhésions du club.</p>
+<p>Vous pouvez demander l’accès, la rectification ou la suppression de vos données en écrivant à <a href="mailto:{{s.email}}">{{s.email}}</a>. Vous pouvez aussi adresser une réclamation à la CNIL.</p>
+<h2>Liens externes</h2>
+<p>Les liens vers Google Drive, Instagram, YouTube et les applications d’itinéraire ouvrent des services tiers, soumis à leurs propres règles de confidentialité.</p>
+<h2>Crédits</h2>
+<p>{{x.credits}}</p>
+</div></section>
+</main>
+<!-- include:pied -->
+</body>
+</html>

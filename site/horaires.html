@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- include:tete -->
+</head>
+<body>
+<!-- include:entete -->
+<main id="contenu">
+<section class="page-head">
+  <div class="wrap center"><h1 class="display h-page">{{p.titre}}</h1>
+  <p class="lead">{{p.intro}}</p></div>
+</section>
+<section style="padding-bottom:var(--section)">
+  <div class="wrap">
+    <!-- cms:filtres --><p id="filter-status" class="small center" aria-live="polite" style="margin:-12px 0 20px">{{p.filtre_texte}}</p><!-- cms:semaine -->
+    <div class="g2" style="margin-top:48px">
+<!-- cms:notes-horaires -->
+    </div>
+  </div>
+</section>
+<section class="section soft"><div class="wrap"><!-- include:essai --></div></section>
+</main>
+<!-- include:pied -->
+</body>
+</html>

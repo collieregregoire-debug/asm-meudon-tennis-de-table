@@ -1,0 +1,11 @@
+{
+  "entraineurs": ["Laurent Pruvost", "Jérémy Rousseau", "Célia Bajon"],
+  "dirigeants": [
+    { "nom": "Jaouad Benlarbi", "role": "Président" },
+    { "nom": "Cyril Jumeau", "role": "Trésorier" }
+  ],
+  "liens": [
+    { "texte": "Fédération française de tennis de table", "url": "https://www.fftt.com/site/" },
+    { "texte": "Ping 92, comité des Hauts-de-Seine", "url": "https://www.ping92.com/" }
+  ]
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- include:tete -->
+</head>
+<body>
+<!-- include:entete -->
+<main id="contenu">
+<section class="page-head">
+  <div class="wrap center"><h1 class="display h-page">{{p.titre}}</h1>
+  <p class="lead">{{p.intro}}</p></div>
+</section>
+<div class="wrap banner"><img src="img/photo-filet.jpg" alt="Deux raquettes et une balle orange près du filet, sur une table bleue" loading="lazy" style="object-position:50% 88%"></div>
+<section class="section dark">
+  <div class="wrap g4">
+<!-- cms:competitions -->
+  </div>
+</section>
+<section class="section"><div class="wrap center"><p class="lead">{{p.appel}} <a href="tel:{{s.telephone|tel}}">{{s.telephone|nb}}</a>.</p></div></section>
+</main>
+<!-- include:pied -->
+</body>
+</html>

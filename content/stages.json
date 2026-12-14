@@ -1,0 +1,34 @@
+{
+  "stages": [
+    { "nom": "Été, à Poitiers", "dates": "Du dimanche 23 au samedi 29 août 2026, réservé aux adhérents", "fin": "2026-08-29" },
+    { "nom": "Toussaint", "dates": "Du lundi 26 au vendredi 30 octobre 2026", "fin": "2026-10-30" },
+    { "nom": "Noël", "dates": "Du lundi 28 au jeudi 31 décembre 2026", "fin": "2026-12-31" },
+    { "nom": "Hiver", "dates": "Du lundi 15 au vendredi 19 février 2027", "fin": "2027-02-19" },
+    { "nom": "Printemps", "dates": "Du lundi 12 au vendredi 16 avril 2027", "fin": "2027-04-16" }
+  ],
+  "programme": [
+    "Ateliers paniers de balles",
+    "Séances individualisées",
+    "Analyse vidéo",
+    "Préparation physique",
+    "Travail de la dynamique de groupe"
+  ],
+  "journee": [
+    { "moment": "Matin", "horaire": "9h30 à 12h30" },
+    { "moment": "Pause déjeuner", "horaire": "12h30 à 14h, pique-nique possible sur place (micro-ondes et réfrigérateur)" },
+    { "moment": "Après-midi", "horaire": "14h à 17h" }
+  ],
+  "a_la_une": {
+    "afficher": true,
+    "titre": "Stage de Noël",
+    "quand": "Du lundi 28 au jeudi 31 décembre 2026, de 9h30 à 17h",
+    "inscription": "Inscription avant le 16 décembre, avec la fiche à remettre aux entraîneurs.",
+    "fin": "2026-12-31",
+    "tarifs": [
+      { "formule": "Demi-journée", "prix": "12 €", "prix_non_adherent": "24 €" },
+      { "formule": "Journée complète", "prix": "24 €", "prix_non_adherent": "48 €" }
+    ],
+    "fiche": "https://drive.google.com/file/d/15ySAVvTSh-aEY1e9qtK3Pvs071EnvNE-/view",
+    "video": "https://www.youtube.com/watch?v=-MLUjMk5-ao"
+  }
+}

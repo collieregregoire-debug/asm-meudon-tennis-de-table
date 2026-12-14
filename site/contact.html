@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- include:tete -->
+</head>
+<body>
+<!-- include:entete -->
+<main id="contenu">
+<section class="page-head">
+  <div class="wrap center"><h1 class="display h-page">{{p.titre}}</h1>
+  <p class="lead">{{p.intro}}</p></div>
+</section>
+<section style="padding-bottom:var(--section)">
+  <div class="wrap g2" style="align-items:start">
+    <!-- include:essai -->
+    <div class="panel"><!-- include:acces --></div>
+  </div>
+</section>
+<section class="section dark">
+  <div class="wrap center">
+    <h2 class="display h-sec">Les inscriptions</h2>
+    <p class="lead" style="margin-top:16px">{{p.inscriptions_texte}}</p>
+    <div class="btns center" style="margin-top:28px"><a class="btn btn-light" href="inscription.html">Tarifs et inscription</a><a class="btn btn-ghost" href="horaires.html">Horaires</a></div>
+  </div>
+</section>
+</main>
+<!-- include:pied -->
+</body>
+</html>

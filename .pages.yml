@@ -1,0 +1,538 @@
+# Configuration de Pages CMS (app.pagescms.org) : ce que les bénévoles du club peuvent modifier.
+# Chaque enregistrement crée une nouvelle version sur GitHub ; Cloudflare remet le site à jour en 1 à 2 minutes.
+media:
+  input: site/img
+  output: img
+  # Sécurité : seules les images sont acceptées (pas de .svg, .html, .js qui pourraient contenir du code).
+  extensions: [jpg, jpeg, png, webp, gif, avif]
+  rename: safe
+  maxsize: 20MB
+content:
+
+# ---------------------------------------------------------------- Actualités
+- name: actualites
+  label: Actualités (accueil)
+  type: file
+  path: content/actualites.json
+  format: json
+  fields:
+  - name: annonces
+    label: Annonces, dans l'ordre d'affichage. Une annonce disparaît seule le lendemain de sa date de fin ; s'il n'y en a plus, le bloc se cache.
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.titre} (jusqu''au {fields.fin})'
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+      required: true
+    - name: texte
+      label: Texte
+      type: text
+      required: true
+    - name: lien_texte
+      label: Texte du lien (facultatif, ex. « Voir le stage »)
+      type: string
+    - name: lien
+      label: Adresse du lien (ex. stages.html, horaires.html ou https://…)
+      type: string
+    - name: etiquette
+      label: Petite date à gauche (facultatif, ex. « 30-31 janv. ». Vide = « Jusqu'au … »)
+      type: string
+    - name: fin
+      label: Dernier jour d'affichage
+      type: date
+      required: true
+      options:
+        format: yyyy-MM-dd
+
+# ---------------------------------------------------------------- Stages
+- name: stages
+  label: Stages
+  type: file
+  path: content/stages.json
+  format: json
+  fields:
+  - name: a_la_une
+    label: Stage à la une (encart bleu de l'accueil et bandeau de la page Stages)
+    type: object
+    fields:
+    - name: afficher
+      label: Afficher le stage à la une
+      type: boolean
+    - name: titre
+      label: Titre (ex. Stage de Noël)
+      type: string
+    - name: quand
+      label: Dates et horaires (ex. Du lundi 28 au jeudi 31 décembre 2026, de 9h30 à 17h)
+      type: string
+    - name: inscription
+      label: Modalités d'inscription (ex. Inscription avant le 16 décembre, auprès des entraîneurs.)
+      type: string
+    - name: fin
+      label: Dernier jour d'affichage de l'encart (en général le dernier jour du stage)
+      type: date
+      options:
+        format: yyyy-MM-dd
+    - name: tarifs
+      label: Tarifs
+      type: object
+      list: true
+      fields:
+      - name: formule
+        label: Formule (ex. Demi-journée)
+        type: string
+        required: true
+      - name: prix
+        label: Prix adhérent (ex. 12 €)
+        type: string
+        required: true
+      - name: prix_non_adherent
+        label: Prix non adhérent (facultatif, ex. 24 €)
+        type: string
+    - name: fiche
+      label: Lien vers la fiche d'inscription (Google Drive…)
+      type: string
+    - name: video
+      label: Lien vers une vidéo (facultatif)
+      type: string
+  - name: stages
+    label: Calendrier des stages de la saison. Les stages passés s'affichent « Terminé », le suivant « Prochain stage ».
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.nom}'
+    fields:
+    - name: nom
+      label: Nom (ex. Hiver)
+      type: string
+      required: true
+    - name: dates
+      label: Dates en toutes lettres (ex. Du lundi 15 au vendredi 19 février 2027)
+      type: string
+      required: true
+    - name: fin
+      label: Dernier jour du stage
+      type: date
+      required: true
+      options:
+        format: yyyy-MM-dd
+  - name: programme
+    label: Au programme
+    type: string
+    list: true
+  - name: journee
+    label: Une journée type
+    type: object
+    list: true
+    fields:
+    - name: moment
+      label: Moment (ex. Matin)
+      type: string
+      required: true
+    - name: horaire
+      label: Horaire (ex. 9h30 à 12h30)
+      type: string
+      required: true
+
+# ---------------------------------------------------------------- Horaires
+- name: horaires
+  label: Horaires
+  type: file
+  path: content/horaires.json
+  format: json
+  fields:
+  - name: creneaux
+    label: Créneaux de la semaine (rangés automatiquement par jour et par heure)
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.jour} {fields.debut}-{fields.fin} : {fields.libelle}'
+    fields:
+    - name: jour
+      label: Jour
+      type: select
+      required: true
+      options:
+        values: [lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche]
+    - name: debut
+      label: Début (ex. 17h30)
+      type: string
+      required: true
+    - name: fin
+      label: Fin (ex. 19h00)
+      type: string
+      required: true
+    - name: libelle
+      label: Public (ex. Tous niveaux, Compétiteurs)
+      type: string
+      required: true
+    - name: profil
+      label: Filtre de la page Horaires
+      type: select
+      required: true
+      options:
+        values:
+        - { value: general, label: Tous niveaux }
+        - { value: debutants, label: Enfants débutants }
+        - { value: competiteurs, label: Compétiteurs }
+        - { value: loisir, label: Adultes loisir }
+        - { value: libre, label: Jeu libre }
+    - name: precision
+      label: Précision (facultatif, ex. hors vacances scolaires)
+      type: string
+  - name: jour_sans_creneau
+    label: Texte d'un jour sans créneau
+    type: string
+  - name: notes
+    label: Encadrés sous le planning (page Horaires)
+    type: object
+    list: true
+    fields:
+    - name: titre
+      label: Début en gras (facultatif)
+      type: string
+    - name: texte
+      label: Texte
+      type: text
+      required: true
+
+# ---------------------------------------------------------------- Tarifs
+- name: tarifs
+  label: Tarifs et inscription
+  type: file
+  path: content/tarifs.json
+  format: json
+  fields:
+  - name: cotisations
+    label: Cotisations (le bouton de l'accueil affiche automatiquement « de … à … »)
+    type: object
+    list: true
+    fields:
+    - name: formule
+      label: Formule (ex. 1 séance par semaine)
+      type: string
+      required: true
+    - name: prix
+      label: Prix (ex. 230 €)
+      type: string
+      required: true
+    - name: precision
+      label: Sous le prix (ex. par an)
+      type: string
+    - name: en_avant
+      label: Carte foncée (mise en avant)
+      type: boolean
+  - name: bon_a_savoir
+    label: Bon à savoir (une ligne par point ; un lien s'écrit [texte](adresse))
+    type: string
+    list: true
+  - name: etapes
+    label: Comment s'inscrire (une étape par ligne)
+    type: string
+    list: true
+
+# ---------------------------------------------------------------- Compétitions
+- name: competitions
+  label: Compétitions
+  type: file
+  path: content/competitions.json
+  format: json
+  fields:
+  - name: colonnes
+    label: Colonnes du calendrier. Les dates passées s'affichent en grisé.
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.titre}'
+    fields:
+    - name: titre
+      label: Titre (ex. Critérium fédéral)
+      type: string
+      required: true
+    - name: groupes
+      label: Listes de dates
+      type: object
+      list: true
+      fields:
+      - name: sous_titre
+        label: Sous-titre (facultatif, ex. Découverte jeunes)
+        type: string
+      - name: dates
+        label: Dates
+        type: object
+        list: true
+        fields:
+        - name: libelle
+          label: Nom (ex. Tour 1, Journée 3)
+          type: string
+          required: true
+        - name: date
+          label: Date en clair (ex. 10-11 oct. 2026)
+          type: string
+          required: true
+        - name: fin
+          label: Dernier jour (pour griser une fois passée)
+          type: date
+          required: true
+          options:
+            format: yyyy-MM-dd
+    - name: note
+      label: Note sous la colonne (facultatif ; un lien s'écrit [texte](adresse))
+      type: text
+
+# ---------------------------------------------------------------- Club
+- name: club
+  label: Le club (entraîneurs, dirigeants, liens)
+  type: file
+  path: content/club.json
+  format: json
+  fields:
+  - name: entraineurs
+    label: Entraîneurs
+    type: string
+    list: true
+  - name: dirigeants
+    label: Dirigeants
+    type: object
+    list: true
+    fields:
+    - name: nom
+      label: Nom
+      type: string
+      required: true
+    - name: role
+      label: Rôle (ex. Président)
+      type: string
+  - name: liens
+    label: Liens utiles
+    type: object
+    list: true
+    fields:
+    - name: texte
+      label: Texte du bouton
+      type: string
+      required: true
+    - name: url
+      label: Adresse (https://…)
+      type: string
+      required: true
+
+# ---------------------------------------------------------------- Infos du club
+- name: site
+  label: Infos du club (téléphone, adresse, saison, bulletin)
+  type: file
+  path: content/site.json
+  format: json
+  fields:
+  - name: saison
+    label: Saison (ex. 2026-2027, affichée en bas de chaque page)
+    type: string
+    required: true
+  - name: telephone
+    label: Téléphone (ex. 06 15 05 15 54)
+    type: string
+    required: true
+  - name: email
+    label: E-mail
+    type: string
+    required: true
+  - name: instagram
+    label: Lien Instagram
+    type: string
+  - name: bulletin
+    label: Lien du bulletin d'inscription (Google Drive…)
+    type: string
+    required: true
+  - name: lieu
+    label: Nom du lieu (ex. Gymnase Michel Vignaud)
+    type: string
+    required: true
+  - name: rue
+    label: 'Adresse : numéro et rue'
+    type: string
+    required: true
+  - name: code_postal
+    label: Code postal
+    type: string
+    required: true
+  - name: ville
+    label: Ville
+    type: string
+    required: true
+  - name: transports
+    label: Transports (une ligne par moyen)
+    type: text
+  - name: latitude
+    label: Latitude GPS (pour Waze et Citymapper)
+    type: string
+  - name: longitude
+    label: Longitude GPS
+    type: string
+  - name: places_par_creneau
+    label: Places par créneau (pour mémoire ; le chiffre est aussi écrit dans les textes des pages)
+    type: string
+
+# ---------------------------------------------------------------- Mentions légales
+- name: mentions
+  label: Mentions légales
+  type: file
+  path: content/mentions.json
+  format: json
+  fields:
+  - name: siege
+    label: Adresse du siège de l'association
+    type: string
+  - name: rna
+    label: Numéro RNA (W…)
+    type: string
+  - name: directeur
+    label: Directeur ou directrice de la publication (nom)
+    type: string
+  - name: hebergeur
+    label: Hébergeur (nom, adresse, téléphone)
+    type: string
+  - name: credits
+    label: Crédits photos
+    type: text
+
+# ---------------------------------------------------------------- Textes des pages
+- name: commun
+  label: 'Textes communs : encadré « Séance d''essai »'
+  type: file
+  path: content/commun.json
+  format: json
+  fields:
+  - { name: essai_titre, label: Titre, type: string, required: true }
+  - { name: essai_texte, label: Texte, type: text, required: true }
+
+- name: page_index
+  label: 'Page : Accueil'
+  type: file
+  path: content/pages/index.json
+  format: json
+  fields:
+  - name: seo
+    label: Google (titre de l'onglet et description dans les résultats)
+    type: object
+    fields:
+    - { name: titre, label: Titre, type: string, required: true }
+    - { name: description, label: Description (150 caractères environ), type: text, required: true }
+  - { name: titre, label: Grand titre, type: string, required: true }
+  - { name: intro, label: Texte d'introduction, type: text, required: true }
+  - { name: semaine_titre, label: Titre du planning, type: string, required: true }
+  - { name: semaine_texte, label: Texte du planning, type: text, required: true }
+
+- name: page_horaires
+  label: 'Page : Horaires'
+  type: file
+  path: content/pages/horaires.json
+  format: json
+  fields:
+  - name: seo
+    label: Google (titre de l'onglet et description dans les résultats)
+    type: object
+    fields:
+    - { name: titre, label: Titre, type: string, required: true }
+    - { name: description, label: Description (150 caractères environ), type: text, required: true }
+  - { name: titre, label: Grand titre, type: string, required: true }
+  - { name: intro, label: Texte d'introduction, type: text, required: true }
+  - { name: filtre_texte, label: Phrase sous les filtres, type: string, required: true }
+
+- name: page_inscription
+  label: 'Page : Tarifs et inscription'
+  type: file
+  path: content/pages/inscription.json
+  format: json
+  fields:
+  - name: seo
+    label: Google (titre de l'onglet et description dans les résultats)
+    type: object
+    fields:
+    - { name: titre, label: Titre, type: string, required: true }
+    - { name: description, label: Description (150 caractères environ), type: text, required: true }
+  - { name: titre, label: Grand titre, type: string, required: true }
+  - { name: intro, label: Texte d'introduction, type: text, required: true }
+  - { name: bouton_bulletin, label: Texte du bouton du bulletin, type: string, required: true }
+
+- name: page_stages
+  label: 'Page : Stages'
+  type: file
+  path: content/pages/stages.json
+  format: json
+  fields:
+  - name: seo
+    label: Google (titre de l'onglet et description dans les résultats)
+    type: object
+    fields:
+    - { name: titre, label: Titre, type: string, required: true }
+    - { name: description, label: Description (150 caractères environ), type: text, required: true }
+  - { name: titre, label: Grand titre, type: string, required: true }
+  - { name: intro, label: Texte d'introduction, type: text, required: true }
+  - { name: liste_titre, label: Titre du calendrier (ex. Saison 2026-2027), type: string, required: true }
+  - { name: renseignements, label: Phrase avant le téléphone et l'e-mail en bas de page, type: text, required: true }
+
+- name: page_competitions
+  label: 'Page : Compétitions'
+  type: file
+  path: content/pages/competitions.json
+  format: json
+  fields:
+  - name: seo
+    label: Google (titre de l'onglet et description dans les résultats)
+    type: object
+    fields:
+    - { name: titre, label: Titre, type: string, required: true }
+    - { name: description, label: Description (150 caractères environ), type: text, required: true }
+  - { name: titre, label: Grand titre, type: string, required: true }
+  - { name: intro, label: Texte d'introduction, type: text, required: true }
+  - { name: appel, label: Phrase avant le téléphone en bas de page, type: text, required: true }
+
+- name: page_club
+  label: 'Page : Le club'
+  type: file
+  path: content/pages/club.json
+  format: json
+  fields:
+  - name: seo
+    label: Google (titre de l'onglet et description dans les résultats)
+    type: object
+    fields:
+    - { name: titre, label: Titre, type: string, required: true }
+    - { name: description, label: Description (150 caractères environ), type: text, required: true }
+  - { name: titre, label: Grand titre, type: string, required: true }
+  - { name: intro, label: Texte d'introduction, type: text, required: true }
+
+- name: page_contact
+  label: 'Page : Contact et accès'
+  type: file
+  path: content/pages/contact.json
+  format: json
+  fields:
+  - name: seo
+    label: Google (titre de l'onglet et description dans les résultats)
+    type: object
+    fields:
+    - { name: titre, label: Titre, type: string, required: true }
+    - { name: description, label: Description (150 caractères environ), type: text, required: true }
+  - { name: titre, label: Grand titre, type: string, required: true }
+  - { name: intro, label: Texte d'introduction, type: text, required: true }
+  - { name: inscriptions_texte, label: Texte du bloc « Les inscriptions », type: text, required: true }
+
+- name: page_mentions
+  label: 'Page : Mentions légales (Google)'
+  type: file
+  path: content/pages/mentions-legales.json
+  format: json
+  fields:
+  - name: seo
+    label: Google (titre de l'onglet et description dans les résultats)
+    type: object
+    fields:
+    - { name: titre, label: Titre, type: string, required: true }
+    - { name: description, label: Description (150 caractères environ), type: text, required: true }

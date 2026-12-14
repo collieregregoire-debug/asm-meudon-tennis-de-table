@@ -1,0 +1,28 @@
+{
+  "annonces": [
+    {
+      "titre": "Stage de Noël : inscriptions ouvertes",
+      "texte": "Stage du 28 au 31 décembre 2026 au gymnase Michel Vignaud. Fiche à remettre aux entraîneurs avant le 16 décembre.",
+      "lien_texte": "Voir le stage",
+      "lien": "stages.html",
+      "etiquette": "",
+      "fin": "2026-12-16"
+    },
+    {
+      "titre": "Jeu libre le dimanche matin",
+      "texte": "Le gymnase est ouvert le dimanche de 10h à 12h, hors vacances scolaires. Chaque adhérent peut venir avec un invité.",
+      "lien_texte": "Voir les horaires",
+      "lien": "horaires.html",
+      "etiquette": "Depuis le 8 nov.",
+      "fin": "2027-01-31"
+    },
+    {
+      "titre": "Critérium fédéral, tour 3",
+      "texte": "Le troisième tour de la saison a lieu les 30 et 31 janvier 2027.",
+      "lien_texte": "Toutes les compétitions",
+      "lien": "competitions.html",
+      "etiquette": "30-31 janv.",
+      "fin": "2027-01-31"
+    }
+  ]
+}

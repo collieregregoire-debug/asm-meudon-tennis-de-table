@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- include:tete -->
+</head>
+<body>
+<!-- include:entete -->
+<main id="contenu">
+<section class="page-head">
+  <div class="wrap center"><h1 class="display h-page">{{p.titre}}</h1>
+  <p class="lead">{{p.intro}}</p></div>
+</section>
+<div class="wrap banner"><img src="img/photo-raquette-vert.jpg" alt="Raquette rouge sur une table de tennis de table verte, dans la lumière du gymnase" loading="lazy" style="object-position:70% 30%"></div>
+<section style="padding-bottom:var(--section)">
+  <div class="wrap">
+    <h2 class="h-small center" style="color:var(--mute)">Les entraîneurs</h2>
+    <ul class="names"><!-- cms:entraineurs --></ul>
+    <h2 class="h-small center" style="margin-top:64px;color:var(--mute)">Les dirigeants</h2>
+    <ul class="names"><!-- cms:dirigeants --></ul>
+  </div>
+</section>
+<section class="section soft">
+  <div class="wrap center">
+    <h2 class="display h-sec">Liens utiles</h2>
+    <div class="btns center" style="margin-top:28px"><!-- cms:liens --></div>
+    <p class="lead" style="margin-top:28px">Suivez la vie du club sur Instagram : <a href="{{s.instagram}}" target="_blank" rel="noopener">{{x.instagram_nom}}</a></p>
+  </div>
+</section>
+</main>
+<!-- include:pied -->
+</body>
+</html>

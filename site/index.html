@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- include:tete -->
+<script type="application/ld+json">{{x.jsonld|raw}}</script>
+</head>
+<body>
+<!-- include:entete -->
+<main id="contenu">
+<section class="dark hero has-photo">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1 class="display h-hero">{{p.titre}}</h1>
+      <p class="lead">{{p.intro}}</p>
+      <div class="btns"><a class="btn btn-light" href="contact.html#essai">Venir faire un essai</a><a class="btn btn-ghost" href="horaires.html">Voir les horaires</a></div>
+    </div>
+    <div class="panel-blue">
+  <div class="now" data-next-slot><p class="now-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Prochain créneau au gymnase</span></p><p class="now-time display num">Voir la semaine</p><p class="now-sub">Horaires habituels de la saison.</p></div>
+  <!-- cms:stage-accueil -->
+  <div data-promo-next hidden>
+  <h2 class="display h-card">Prochain stage</h2>
+  <p class="promo-name" style="margin-top:10px;font-size:22px;font-weight:700">Stages des vacances</p>
+  <p class="promo-date" style="margin-top:6px;font-size:18px;line-height:1.5">Pendant les vacances scolaires, au {{x.lieu_phrase}}.</p>
+  <p style="margin-top:18px;font-size:15px;color:#E8EBFF">Tarifs et inscription auprès des entraîneurs, au {{s.telephone|nb}} ou à {{s.email}}.</p>
+  <div class="btns" style="margin-top:18px"><a class="btn btn-light btn-sm" href="stages.html">Voir les stages</a></div>
+  </div>
+</div>
+  </div>
+</section>
+
+<section class="section news" id="actualites" aria-labelledby="news-title">
+  <div class="wrap">
+    <h2 class="display h-sec" id="news-title">Actualités</h2>
+    <ul class="news-list">
+<!-- cms:actualites -->
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap photo-trio">
+    <img src="img/photo-table-bleue.jpg" alt="Raquette rouge et balle sur une table de tennis de table bleue" width="1600" height="1067" loading="lazy" style="object-position:50% 50%">
+    <img src="img/photo-raquette-rouge.jpg" alt="Raquette rouge posée sur une table de tennis de table" width="1600" height="2133" loading="lazy" style="object-position:40% 45%">
+    <img src="img/photo-balle.jpg" alt="Un joueur s’apprête à servir, la balle dans la main, au bord d’une table" width="1000" height="1500" loading="lazy">
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="wrap">
+    <div class="intro center"><h2 class="display h-sec">{{p.semaine_titre}}</h2><p class="lead">{{p.semaine_texte}}</p></div>
+    <!-- cms:semaine -->
+    <div class="btns center" style="margin-top:32px"><a class="btn btn-primary" href="horaires.html">Trouver mon créneau</a><a class="btn btn-ghost" href="inscription.html">{{x.tarifs_resume}}</a></div>
+    <nav class="more center" aria-label="Pour aller plus loin"><a href="stages.html">Stages des vacances <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="competitions.html">Compétitions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="club.html">Le club <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap g2" style="align-items:center">
+    <!-- include:acces -->
+    <!-- include:essai -->
+  </div>
+</section>
+</main>
+<!-- include:pied -->
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- include:tete -->
+</head>
+<body>
+<!-- include:entete -->
+<main id="contenu">
+<section class="page-head">
+  <div class="wrap center"><h1 class="display h-page">{{p.titre}}</h1>
+  <p class="lead">{{p.intro}}</p></div>
+</section>
+<div class="wrap banner"><img src="img/photo-raquette-flou.jpg" alt="Raquette et balle posées sur une table de tennis de table" loading="lazy" style="object-position:50% 55%"></div>
+<section style="padding-bottom:var(--section)">
+  <div class="wrap g2" style="align-items:start">
+    <div><h2 class="h-small center" style="margin-bottom:4px">{{p.liste_titre}}</h2><!-- cms:stages --></div>
+    <div class="panel">
+      <h2 class="h-small center">Au programme</h2>
+      <ul class="list" style="margin-top:10px"><!-- cms:programme --></ul>
+      <h2 class="h-small center" style="margin-top:32px">Une journée type</h2>
+      <dl class="info" style="margin-top:14px">
+<!-- cms:journee -->
+      </dl>
+    </div>
+  </div>
+</section>
+<!-- cms:stage-page -->
+<section class="section">
+  <div class="wrap center"><p class="lead">{{p.renseignements}} <a href="tel:{{s.telephone|tel}}">{{s.telephone|nb}}</a>, <a href="mailto:{{s.email}}">{{s.email}}</a>, ou au gymnase Vignaud aux horaires d’ouverture de la salle.</p></div>
+</section>
+</main>
+<!-- include:pied -->
+</body>
+</html>

@@ -1,0 +1,12 @@
+<footer class="site-footer dark">
+  <div class="wrap foot">
+    <a class="foot-logo" href="index.html" aria-label="Accueil"><img src="img/logo-asm.png" alt="Logo AS Meudon" width="73" height="52"></a>
+    <p>ASM Tennis de table, section de l’Association sportive meudonnaise<br>{{s.lieu}}, {{s.rue}}, {{s.code_postal}} {{s.ville}}</p>
+    <p><a href="tel:{{s.telephone|tel}}">{{s.telephone|nb}}</a><br><a href="mailto:{{s.email}}">{{s.email}}</a></p>
+    <a class="social" href="{{s.instagram}}" target="_blank" rel="noopener" aria-label="Instagram du club"><img src="img/instagram.svg" alt="" width="24" height="24"></a>
+    <!-- cms:itineraires-pied -->
+    <nav class="foot-nav" aria-label="Plan du site"><a href="index.html">Accueil</a><a href="horaires.html">Horaires</a><a href="inscription.html">Tarifs et inscription</a><a href="stages.html">Stages</a><a href="competitions.html">Compétitions</a><a href="club.html">Le club</a><a href="contact.html">Contact et accès</a></nav>
+    <p class="foot-legal"><a href="mentions-legales.html">Mentions légales et confidentialité</a><br>Saison {{s.saison}}</p>
+  </div>
+</footer>
+<script src="js/site.js" defer></script>
