@@ -126,3 +126,56 @@
     }
   }).catch(function () {});
 })();
+
+// Animation d'ouverture : une balle traverse le bandeau en rebondissant et finit dans le « o » du logo.
+// Une fois par visite, jamais si le visiteur a réduit les animations. Pour la retirer : supprimer ce bloc.
+(function () {
+  var header = document.querySelector(".site-header");
+  var logo = header && header.querySelector(".brand img");
+  if (!logo || !header.animate || window.scrollY > 40) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  try { if (sessionStorage.getItem("asmBalle")) return; sessionStorage.setItem("asmBalle", "1"); } catch (e) {}
+
+  var h = header.getBoundingClientRect(), l = logo.getBoundingClientRect();
+  // Centre et taille du « o » dans le logo (image 399 × 284)
+  var d = Math.max(8, l.width * 0.14);
+  var ox = l.left - h.left + l.width * 0.91 - d / 2, oy = l.top - h.top + l.height * 0.265 - d / 2;
+  var floor = h.height - d - 8, sky = 6, x0 = h.width + d, dx = x0 - ox;
+
+  var zone = document.createElement("span");
+  zone.className = "balle-zone";
+  zone.setAttribute("aria-hidden", "true");
+  var ball = document.createElement("span");
+  ball.className = "balle";
+  ball.innerHTML = "<span></span>";
+  ball.style.width = ball.style.height = d + "px";
+  zone.appendChild(ball);
+  header.appendChild(zone);
+
+  // Points de contact (part de la distance), hauteur du sommet avant chaque contact, durée de chaque saut
+  var hops = [[0.24, sky, 300], [0.5, sky + 10, 330], [0.71, sky + 20, 270], [0.86, sky + 30, 210], [1, sky + 4, 300]];
+  var total = 0, i;
+  for (i = 0; i < hops.length; i++) total += hops[i][2];
+  var fall = "cubic-bezier(.33,0,.67,.33)", rise = "cubic-bezier(.33,.67,.67,1)";
+  var kx = [{ transform: "translateX(" + x0 + "px)" }], ky = [{ transform: "translateY(" + sky + "px)", easing: fall }];
+  var t = 0;
+  for (i = 0; i < hops.length; i++) {
+    var hop = hops[i], last = i === hops.length - 1, y = last ? oy : floor, x = x0 - dx * hop[0];
+    if (i > 0) { // sommet du saut, à mi-chemin
+      var px = x0 - dx * (hops[i - 1][0] + hop[0]) / 2;
+      kx.push({ transform: "translateX(" + px + "px)", offset: (t + hop[2] / 2) / total });
+      ky.push({ transform: "translateY(" + hop[1] + "px)", offset: (t + hop[2] / 2) / total, easing: fall });
+    }
+    t += hop[2];
+    kx.push({ transform: "translateX(" + x + "px)", offset: t / total });
+    ky.push({ transform: "translateY(" + y + "px)", offset: t / total, easing: last ? "linear" : rise });
+  }
+  // Premier saut : la balle arrive déjà en descente
+  ky[0].transform = "translateY(" + sky + "px)";
+  ball.animate(kx, { duration: total, delay: 250, fill: "both" });
+  var a = ball.firstChild.animate(ky, { duration: total, delay: 250, fill: "both" });
+  a.onfinish = function () {
+    ball.animate([{ opacity: 1, transform: "translateX(" + ox + "px) scale(1)" }, { opacity: 0, transform: "translateX(" + ox + "px) scale(.6)" }],
+      { duration: 220, easing: "ease-out", fill: "forwards" }).onfinish = function () { zone.remove(); };
+  };
+})();
