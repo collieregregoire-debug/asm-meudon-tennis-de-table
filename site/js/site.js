@@ -98,43 +98,49 @@
   });
 })();
 
-// Trajectoire de la balle (utilisée par l'animation d'ouverture plus bas)
-window.asmBalle = function (host, pts, d, width) {
-  var HOP = 420, ENTRY = 520, LIFT = 22; // durée d'un rebond (ms), de l'entrée, hauteur d'un rebond (px)
+// Trajectoire de la balle (animation d'ouverture plus bas). Chaque saut est une vraie parabole :
+// même gravité partout, vitesse horizontale constante sur le saut, léger écrasement à chaque rebond.
+window.asmBalle = function (host, start, pts, d, k) {
+  k = k || 1; // échelle (1 sur le site)
+  var G = 0.0008 * k; // gravité en px/ms² : plus petit = plus lent
   var zone = document.createElement("span"), ball = document.createElement("span");
   zone.className = "balle-zone"; zone.setAttribute("aria-hidden", "true");
   ball.className = "balle"; ball.style.width = ball.style.height = d + "px";
   ball.innerHTML = "<span><i></i></span>";
   zone.appendChild(ball); host.appendChild(zone);
-  var fall = "cubic-bezier(.33,0,.67,.33)", rise = "cubic-bezier(.33,.67,.67,1)";
-  var start = [width + d, Math.max(2, pts[0][1] - 30)];
-  // Un saut plus long dure un peu plus longtemps
-  var durs = pts.map(function (p, i) { return i ? HOP * Math.min(1.7, Math.max(1, Math.abs(p[0] - pts[i - 1][0]) / 110)) : ENTRY; });
-  var total = durs.reduce(function (a, x) { return a + x; }, 0), t = ENTRY;
-  var kx = [{ transform: "translateX(" + start[0] + "px)" }, { transform: "translateX(" + pts[0][0] + "px)", offset: t / total }];
-  var ky = [{ transform: "translateY(" + start[1] + "px)", easing: fall }, { transform: "translateY(" + pts[0][1] + "px)", offset: t / total, easing: rise }];
-  var squash = [{ transform: "none" }], q = 45 / total;
-  function contact(o) { squash.push({ transform: "none", offset: Math.max(0, o - q) }, { transform: "scale(1.3,.72)", offset: o }, { transform: "none", offset: Math.min(1, o + q) }); }
-  contact(t / total);
-  for (var i = 1; i < pts.length; i++) {
-    var a = pts[i - 1], b = pts[i], mid = (t + durs[i] / 2) / total;
-    kx.push({ transform: "translateX(" + (a[0] + b[0]) / 2 + "px)", offset: mid });
-    ky.push({ transform: "translateY(" + Math.max(1, Math.min(a[1], b[1]) - LIFT) + "px)", offset: mid, easing: fall });
-    t += durs[i];
-    kx.push({ transform: "translateX(" + b[0] + "px)", offset: t / total });
-    ky.push({ transform: "translateY(" + b[1] + "px)", offset: t / total, easing: rise });
-    if (i < pts.length - 1) contact(t / total);
-  }
-  squash.push({ transform: "none" });
-  var end = pts[pts.length - 1][0];
-  var opt = { duration: total, delay: 300, fill: "both" };
+  var up = "cubic-bezier(.33,.67,.67,1)", down = "cubic-bezier(.33,0,.67,.33)";
+  // Découpe en demi-sauts : [x, y, temps]
+  var path = [[start[0], start[1], 0]], t = 0, contacts = [], prev = start;
+  pts.forEach(function (p, i) {
+    var lift = (i ? 16 : 30) * k + Math.abs(p[0] - prev[0]) * 0.07; // la sortie d'Instagram monte plus haut
+    var top = Math.max(2 * k, Math.min(prev[1], p[1]) - lift); // ne sort pas du bandeau
+    var t1 = Math.sqrt(2 * (prev[1] - top) / G), t2 = Math.sqrt(2 * (p[1] - top) / G);
+    path.push([prev[0] + (p[0] - prev[0]) * t1 / (t1 + t2), top, t += t1]);
+    path.push([p[0], p[1], t += t2]);
+    contacts.push(t);
+    prev = p;
+  });
+  var total = t, kx = [], ky = [];
+  path.forEach(function (p, i) {
+    var o = p[2] / total;
+    kx.push({ transform: "translateX(" + p[0] + "px)", offset: o });
+    ky.push({ transform: "translateY(" + p[1] + "px)", offset: o, easing: i % 2 ? down : up });
+  });
+  // Sortie de l'objectif (la balle grossit), puis petit écrasement à chaque rebond
+  var q = 50 / total, sq = [{ transform: "scale(.1)", offset: 0 }, { transform: "scale(1)", offset: Math.min(0.12, 260 / total), easing: "cubic-bezier(.16,1,.3,1)" }];
+  contacts.slice(0, -1).forEach(function (c) {
+    c /= total;
+    sq.push({ transform: "scale(1)", offset: c - q }, { transform: "scale(1.16,.84)", offset: c }, { transform: "scale(1)", offset: c + q });
+  });
+  sq.push({ transform: "scale(1)", offset: 1 });
+  var opt = { duration: total, delay: 350, fill: "both" }, end = pts[pts.length - 1][0];
   ball.animate(kx, opt);
   ball.firstChild.animate(ky, opt);
-  ball.firstChild.firstChild.animate(squash, opt).onfinish = function () {
-    ball.animate([{ opacity: 1, transform: "translateX(" + end + "px) scale(1)" }, { opacity: 0, transform: "translateX(" + end + "px) scale(.6)" }],
-      { duration: 260, easing: "ease-out", fill: "forwards" }).onfinish = function () { zone.remove(); };
+  ball.firstChild.firstChild.animate(sq, opt).onfinish = function () {
+    ball.animate([{ opacity: 1, transform: "translateX(" + end + "px) scale(1)" }, { opacity: 0, transform: "translateX(" + end + "px) scale(.7)" }],
+      { duration: 380, easing: "cubic-bezier(.16,1,.3,1)", fill: "forwards" }).onfinish = function () { zone.remove(); };
   };
-  return total + 300 + 260;
+  return total + 350 + 380;
 };
 
 // Annonces et encarts avec date de fin (data-until), et encart « Prochain stage » de l'accueil
@@ -166,27 +172,28 @@ window.asmBalle = function (host, pts, d, width) {
   }).catch(function () {});
 })();
 
-// Animation d'ouverture : une balle entre par la droite, rebondit de mot en mot sur le menu du bandeau
-// et finit dans le « o » du logo. Une fois par visite, jamais si le visiteur a réduit les animations.
-// Le site reste utilisable pendant ce temps. Pour la retirer : supprimer ce bloc (et .balle dans style.css).
+// Animation d'ouverture : une balle sort de l'objectif de l'icône Instagram, rebondit de mot en mot
+// sur le menu du bandeau et finit dans le « o » du logo. Une fois par visite, jamais si le visiteur
+// a réduit les animations, et le site reste utilisable pendant ce temps.
+// Pour la retirer : supprimer ce bloc, window.asmBalle plus haut et .balle dans style.css.
 (function () {
   var header = document.querySelector(".site-header");
   var logo = header && header.querySelector(".brand img");
-  if (!logo || !header.animate || window.scrollY > 40) return;
+  var insta = header && header.querySelector(".social img");
+  if (!logo || !insta || !insta.offsetWidth || !header.animate || window.scrollY > 40) return;
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   try { if (sessionStorage.getItem("asmBalle")) return; sessionStorage.setItem("asmBalle", "1"); } catch (e) {}
 
-  var h = header.getBoundingClientRect(), l = logo.getBoundingClientRect();
-  var d = Math.max(9, l.width * 0.15); // diamètre, à peu près celui du « o » du logo
-  // Points d'appui, de droite à gauche : les mots du menu (ou, sur téléphone, le bouton et l'icône Instagram)
-  var els = [].slice.call(header.querySelectorAll(".nav a")).filter(function (a) { return a.offsetWidth; });
-  if (!els.length) els = [].slice.call(header.querySelectorAll(".cta-top, .social")).filter(function (a) { return a.offsetWidth; });
-  var pts = els.reverse().map(function (a) {
-    var r = a.getBoundingClientRect(), isNav = a.closest(".nav");
-    var top = isNav ? r.top + r.height / 2 - 9 : r.top; // haut des lettres pour le menu, haut du bouton sinon
-    return [r.left + r.width / 2 - h.left - d / 2, top - h.top - d];
+  var h = header.getBoundingClientRect(), l = logo.getBoundingClientRect(), s = insta.getBoundingClientRect();
+  var d = Math.max(9, l.width * 0.15); // à peu près la taille du « o » du logo
+  var start = [s.left + s.width / 2 - h.left - d / 2, s.top + s.height / 2 - h.top - d / 2]; // centre de l'objectif
+  // Appuis, de droite à gauche : le haut des mots du menu situés à gauche d'Instagram
+  var pts = [].slice.call(header.querySelectorAll(".nav a")).filter(function (a) {
+    return a.offsetWidth && a.getBoundingClientRect().right < s.left;
+  }).reverse().map(function (a) {
+    var r = a.getBoundingClientRect();
+    return [r.left + r.width / 2 - h.left - d / 2, r.top + r.height / 2 - 9 - h.top - d];
   });
-  // Arrivée : le « o » du logo (image 399 × 284)
-  pts.push([l.left - h.left + l.width * 0.91 - d / 2, l.top - h.top + l.height * 0.265 - d / 2]);
-  window.asmBalle(header, pts, d, h.width);
+  pts.push([l.left - h.left + l.width * 0.91 - d / 2, l.top - h.top + l.height * 0.265 - d / 2]); // le « o »
+  window.asmBalle(header, start, pts, d);
 })();
