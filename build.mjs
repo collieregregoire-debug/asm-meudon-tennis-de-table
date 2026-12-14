@@ -14,6 +14,7 @@ import sharp from 'sharp';
 
 const json = (f) => JSON.parse(readFileSync(new URL(`content/${f}`, import.meta.url), 'utf8'));
 const site = json('site.json');
+site.bulletin = String(site.bulletin || site.bulletin_lien || '').trim();
 const commun = json('commun.json');
 const actus = json('actualites.json').annonces ?? [];
 const horaires = json('horaires.json');
@@ -51,7 +52,7 @@ const lien = (u, ou) => {
   if (/^[\s\u0000-\u001f]*(javascript|data|vbscript):/i.test(v.replace(/[\t\n\r]/g, ''))) throw new Error(`Lien refusé (${ou}) : ${v.slice(0, 40)}`);
   return v;
 };
-const externe = (u) => (/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '');
+const externe = (u) => (/^https?:|\.pdf$/i.test(u) ? ' target="_blank" rel="noopener"' : '');
 const telIntl = (t) => { const d = String(t).replace(/\D/g, ''); return d.startsWith('0') ? `+33${d.slice(1)}` : `+${d}`; };
 const date = (d, ou) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(d ?? ''))) throw new Error(`Date invalide (${ou}) : « ${d} », format attendu AAAA-MM-JJ`);
@@ -110,6 +111,8 @@ const itineraires = () => {
 
 // ---------- Stage à la une ----------
 const une = stages.a_la_une ?? {};
+// Un PDF envoyé depuis le CMS passe avant le lien Google Drive.
+une.fiche = String(une.fiche || une.fiche_lien || '').trim();
 const uneVisible = une.afficher && une.titre;
 const tarifsStage = (classe) => (une.tarifs ?? []).map((t) => classe === 'accueil'
   ? `<div><p>${typo(t.formule)}</p><p class="big display num">${typo(t.prix)}</p>${t.prix_non_adherent ? `<p>${typo(t.prix_non_adherent)} non adhérent</p>` : ''}</div>`

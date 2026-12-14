@@ -1,10 +1,18 @@
 # Configuration de Pages CMS (app.pagescms.org) : ce que les bénévoles du club peuvent modifier.
 # Chaque enregistrement crée une nouvelle version sur GitHub ; Cloudflare remet le site à jour en 1 à 2 minutes.
 media:
+- name: images
   input: site/img
   output: img
   # Sécurité : seules les images sont acceptées (pas de .svg, .html, .js qui pourraient contenir du code).
   extensions: [jpg, jpeg, png, webp, gif, avif]
+  rename: safe
+  maxsize: 20MB
+- name: documents
+  input: site/docs
+  output: /docs
+  # Fiches d'inscription et bulletins : PDF uniquement.
+  extensions: [pdf]
   rename: safe
   maxsize: 20MB
 content:
@@ -93,7 +101,13 @@ content:
         label: Prix non adhérent (facultatif, ex. 24 €)
         type: string
     - name: fiche
-      label: Lien vers la fiche d'inscription (Google Drive…)
+      label: Fiche d'inscription du stage (PDF à envoyer ; elle remplace le lien ci-dessous)
+      type: file
+      options:
+        media: documents
+        extensions: [pdf]
+    - name: fiche_lien
+      label: Ou lien vers la fiche (Google Drive…), si pas de PDF envoyé
       type: string
     - name: video
       label: Lien vers une vidéo (facultatif)
@@ -346,9 +360,14 @@ content:
     label: Lien Instagram
     type: string
   - name: bulletin
-    label: Lien du bulletin d'inscription (Google Drive…)
+    label: Bulletin d'inscription de la saison (PDF à envoyer ; il remplace le lien ci-dessous)
+    type: file
+    options:
+      media: documents
+      extensions: [pdf]
+  - name: bulletin_lien
+    label: Ou lien vers le bulletin (Google Drive…), si pas de PDF envoyé
     type: string
-    required: true
   - name: lieu
     label: Nom du lieu (ex. Gymnase Michel Vignaud)
     type: string
