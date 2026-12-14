@@ -1,6 +1,14 @@
 {
   "annonces": [
     {
+      "titre": "Test du CMS : à ignorer",
+      "texte": "Annonce de test, retirée dans quelques minutes.",
+      "lien_texte": "",
+      "lien": "",
+      "etiquette": "",
+      "fin": "2026-12-15"
+    },
+    {
       "titre": "Stage de Noël : inscriptions ouvertes",
       "texte": "Stage du 28 au 31 décembre 2026 au gymnase Michel Vignaud. Fiche à remettre aux entraîneurs avant le 16 décembre.",
       "lien_texte": "Voir le stage",
