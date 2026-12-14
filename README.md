@@ -18,7 +18,7 @@ content/         → tout ce que le club modifie dans Pages CMS :
   pages/*.json     titre Google, grand titre et textes d'introduction de chaque page
 build.mjs        → construit dist/ en remplissant les gabarits avec content/
 .pages.yml       → ce que le club voit dans Pages CMS
-wrangler.jsonc   → mise en ligne sur Cloudflare (Worker « asm-meudon-tennis-de-table », fichiers de dist/)
+wrangler.jsonc   → mise en ligne sur Cloudflare (Worker « asmeudonping », fichiers de dist/)
 ```
 
 Chaque enregistrement dans Pages CMS crée un commit ; Cloudflare reconstruit et remet le site en ligne en 1 à 2 minutes.
